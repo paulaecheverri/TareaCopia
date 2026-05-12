@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Nuevo Proyecto</title></head>
+<body>
+<h1>Asignar Proyecto</h1>
+<form th:action="@{/proyectos/guardar}" th:object="${proyecto}" method="post">
+  <input type="hidden" th:field="*{id_arquitecto}" />
+
+  <p>
+    <label>Nombre del Proyecto:</label><br>
+    <input type="text" th:field="*{nombre_proyecto}" />
+    <span style="color:red" th:if="${#fields.hasErrors('nombre_proyecto')}"
+          th:errors="*{nombre_proyecto}"></span>
+  </p>
+
+  <p>
+    <label>Fecha de Inicio:</label><br>
+    <input type="date" th:field="*{fecha_inicio}" />
+    <span style="color:red" th:if="${#fields.hasErrors('fecha_inicio')}"
+          th:errors="*{fecha_inicio}"></span>
+  </p>
+
+  <p>
+    <label>Tipo:</label><br>
+    <select th:field="*{tipo}">
+      <option value="">-- Seleccione --</option>
+      <option value="vivienda">Vivienda</option>
+      <option value="edificio_publico">Edificio Público</option>
+      <option value="complejo_comercial">Complejo Comercial</option>
+      <option value="rehabilitacion">Rehabilitación</option>
+    </select>
+    <span style="color:red" th:if="${#fields.hasErrors('tipo')}"
+          th:errors="*{tipo}"></span>
+  </p>
+
+  <button type="submit">Registrar Proyecto</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Crear Perfil</title>
+</head>
+<body>
+<h1>Crear Nuevo Perfil</h1>
+<form th:action="@{/perfiles/procesarPerfil}" th:object="${perfil}" method="post">
+  <input type="hidden" th:field="*{id_arquitecto}">
+
+  <b>Estudio Asociado:</b><br>
+  <input type="text" th:field="*{estudio_asociado}" required><br><br>
+
+  <b>Años Experiencia:</b><br>
+  <input type="number" th:field="*{anos_experiencia}" required><br><br>
+
+  <b>Fecha Ingreso:</b><br>
+  <input type="date" th:field="*{fecha_ingreso}" required><br><br>
+
+  <b>Nivel:</b><br>
+  <select th:field="*{nivel_proyecto}">
+    <option th:value="'DISENADOR'">disenador</option>
+    <option th:value="'JEFEPROYECTO'">jefeproyecto</option>
+    <option th:value="'DIRECTORCREATIVO'">directorcreativo</option>
+    <option th:value="'SOCIO'">socio</option>
+  </select><br><br>
+
+  <input type="submit" name="accion" value="ingresar">
+</form>
+</body>
+</html>

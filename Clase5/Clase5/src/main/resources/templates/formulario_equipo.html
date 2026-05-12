@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Registrar Equipo</title>
+</head>
+<body>
+
+<h1>Registrar Nuevo Equipo</h1>
+
+<form th:action="@{/equipos/guardar}" th:object="${equipo}" method="post">
+
+  <label>Nombre del Equipo:</label>
+  <input type="text" th:field="*{nombre_equipo}" required />
+  <span th:if="${#fields.hasErrors('nombre_equipo')}" th:errors="*{nombre_equipo}"></span>
+
+  <br>
+
+  <label>Especialidad:</label>
+  <input type="text" th:field="*{especialidad}" />
+  <span th:if="${#fields.hasErrors('especialidad')}" th:errors="*{especialidad}"></span>
+
+  <br><br>
+
+  <button type="submit">Guardar Equipo</button>
+  <a th:href="@{/arquitectos}">Cancelar</a>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Equipos del Arquitecto</title>
+</head>
+<body>
+<h1>Equipos asignados al Arquitecto</h1>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>Nombre del Equipo</th>
+        <th>Rol Desempeñado</th>
+        <th>Fecha Asignación</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${listaEquipos.empty}">
+        <td colspan="4">Este arquitecto aún no tiene equipos asignados.</td>
+    </tr>
+    <tr th:each="col : ${listaEquipos}">
+        <td th:text="${col.nombre_equipo}"></td>
+        <td th:text="${col.rol_en_equipo}"></td>
+        <td th:text="${col.fecha_asignacion}"></td>
+        <td>
+            <a th:href="@{/colaboraciones/editar/{id}(id=${col.id_colaboracion})}">Editar</a> |
+            <a th:href="@{/colaboraciones/eliminar/{id}/{idArq}(id=${col.id_colaboracion}, idArq=${id_arquitecto})}"
+               onclick="return confirm('¿Seguro que deseas eliminar esta asignación?')">Eliminar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<br>
+<a th:href="@{/colaboraciones/nuevo/{id}(id=${id_arquitecto})}">Asignar a un Nuevo Equipo</a> |
+<a th:href="@{/arquitectos}">Volver a la lista general</a>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Nuevo Arquitecto</title>
+</head>
+<body>
+<h1>Registro de Arquitecto</h1>
+<hr>
+
+<form th:action="@{/arquitectos/guardar}" th:object="${arquitecto}" method="post">
+
+  <p>
+    <label>Nombre Completo:</label><br>
+    <input type="text" th:field="*{nombre_completo}" />
+    <span th:if="${#fields.hasErrors('nombre_completo')}" th:errors="*{nombre_completo}" style="color:red;"></span>
+  </p>
+
+  <p>
+    <label>Enfoque de Diseño:</label><br>
+    <select th:field="*{enfoque_diseno}">
+      <option th:each="enf : ${T(com.ces2.clase5.models.EnfoqueDiseno).values()}"
+              th:value="${enf}" th:text="${enf}"></option>
+    </select>
+  </p>
+
+  <p>
+    <label>Número de Colegiado:</label><br>
+    <input type="text" th:field="*{numero_colegiado}" />
+    <span th:if="${#fields.hasErrors('numero_colegiado')}" th:errors="*{numero_colegiado}" style="color:red;"></span>
+  </p>
+
+  <p>
+    <input type="checkbox" th:field="*{activo}" id="activoCheck">
+    <label for="activoCheck">Arquitecto en activo</label>
+  </p>
+
+  <p>
+    <button type="submit">Guardar Arquitecto</button>
+    <a th:href="@{/arquitectos}">Cancelar</a>
+  </p>
+
+</form>
+</body>
+</html>

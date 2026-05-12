@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Control - Arquitectos</title>
+</head>
+<body>
+<h1>Gestión de Arquitectos</h1>
+
+<p>
+    <a th:href="@{/arquitectos/nuevo}">[+] Registrar Nuevo Arquitecto</a>
+</p>
+
+<hr>
+<a th:href="@{/equipos/nuevo}">Registrar Nuevo Equipo de Construcción</a>
+<br><br>
+
+<form th:action="@{/arquitectos/buscar}" method="get">
+    <label>Buscar por ID:</label>
+    <input type="number" name="id" required>
+    <button type="submit">Buscar</button>
+    <a th:href="@{/arquitectos}">Limpiar Filtro</a>
+</form>
+<br>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Enfoque</th>
+        <th>Colegiado</th>
+        <th>Estado</th>
+        <th>Informacion</th>
+        <th>Aciiones</th>
+        <th>Equipo</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="arc : ${lista}">
+        <td th:text="${arc.id_arquitecto}"></td>
+        <td th:text="${arc.nombre_completo}"></td>
+
+
+        <td th:text="${arc.enfoque_diseno}"></td>
+        <td th:text="${arc.numero_colegiado}"></td>
+        <td th:text="${arc.activo ? 'ACTIVO' : 'INACTIVO'}"></td>
+
+        <td>
+            <a th:href="@{/perfiles/ver/{id}(id=${arc.id_arquitecto})}">Ver Perfil</a> |
+
+            <a th:href="@{/perfiles/nuevo/{id}(id=${arc.id_arquitecto})}">Gestionar Perfil</a> |
+
+            <a th:href="@{/proyectos/arquitecto/{id}(id=${arc.id_arquitecto})}">Ver Proyectos</a>
+        </td>
+
+        <td>
+            <a th:href="@{/arquitectos/editar/{id}(id=${arc.id_arquitecto})}">Editar</a>|
+            <a th:href="@{/arquitectos/eliminar/{id}(id=${arc.id_arquitecto})}">Eliminar</a>
+        </td>
+
+        <td>
+            <a th:href="@{/colaboraciones/arquitecto/{id}(id=${arc.id_arquitecto})}">Asignar Equipo</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<nav th:if="${totalPages > 1}">
+    <a th:if="${currentPage > 0}" th:href="@{/arquitectos(page=${currentPage - 1})}">Anterior</a>
+    <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+        <a th:href="@{/arquitectos(page=${i})}" th:text="${i + 1}"
+           th:style="${i == currentPage} ? 'font-weight:bold;' : ''"></a>
+    </span>
+    <a th:if="${currentPage < totalPages - 1}" th:href="@{/arquitectos(page=${currentPage + 1})}">Siguiente</a>
+</nav>
+
+<p th:if="${#lists.isEmpty(lista)}">No hay arquitectos registrados.</p>
+
+</body>
+</html>

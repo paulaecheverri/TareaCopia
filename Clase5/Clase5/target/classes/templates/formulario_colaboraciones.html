@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Asignar Equipo</title>
+</head>
+<body>
+<h1 th:text="${colaboracion.id_colaboracion != null} ? 'Editar Asignación' : 'Asignar Arquitecto a un Equipo'"></h1>
+
+<form th:action="${colaboracion.id_colaboracion != null} ? @{/colaboraciones/actualizar} : @{/colaboraciones/guardar}"
+      th:object="${colaboracion}" method="post">
+
+  <input type="hidden" th:field="*{id_colaboracion}" />
+  <input type="hidden" th:field="*{id_arquitecto}" />
+
+  <p>
+    <label>Seleccione el Equipo:</label><br>
+    <select th:field="*{id_equipo}" required>
+      <option value="">-- Seleccione un equipo --</option>
+      <option th:each="equipo : ${listaEquipos}"
+              th:value="${equipo.id_equipo}"
+              th:text="${equipo.nombre_equipo}"></option>
+    </select>
+  </p>
+
+  <p>
+    <label>Rol en el Equipo:</label><br>
+    <select th:field="*{rol_en_equipo}">
+      <option value="diseñador líder">Diseñador Líder</option>
+      <option value="coordinador técnico">Coordinador Técnico</option>
+      <option value="consultor estético">Consultor Estético</option>
+      <option value="supervisor">Supervisor</option>
+    </select>
+  </p>
+
+  <p>
+    <label>Fecha de Asignación:</label><br>
+    <input type="date" th:field="*{fecha_asignacion}" required />
+  </p>
+
+  <button type="submit" th:text="${colaboracion.id_colaboracion != null} ? 'Actualizar Cambios' : 'Guardar Asignación'"></button>
+
+  <a th:href="@{/colaboraciones/arquitecto/{id}(id=*{id_arquitecto})}">Cancelar</a>
+</form>
+</body>
+</html>

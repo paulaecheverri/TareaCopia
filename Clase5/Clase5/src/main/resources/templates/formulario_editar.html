@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Editar Arquitecto</title>
+</head>
+<body>
+<h1>Editar Datos del Arquitecto</h1>
+
+<form th:action="@{/arquitectos/actualizar}" th:object="${arquitecto}" method="post">
+
+    <input type="hidden" th:field="*{id_arquitecto}" />
+
+    <p>
+        <label>Nombre Completo:</label><br />
+        <input type="text" th:field="*{nombre_completo}" required="required" />
+    </p>
+
+    <p>
+        <label>Número de Colegiado:</label><br />
+        <input type="text" th:field="*{numero_colegiado}" required="required" />
+    </p>
+
+    <p>
+        <label>Enfoque de Diseño:</label><br />
+        <select th:field="*{enfoque_diseno}">
+            <option value="RESIDENCIAL">Residencial</option>
+            <option value="COMERCIAL">Comercial</option>
+            <option value="INDUSTRIAL">Industrial</option>
+        </select>
+    </p>
+
+    <button type="submit">Guardar Cambios</button>
+</form>
+<br />
+<a th:href="@{/arquitectos}">Cancelar</a>
+</body>
+</html>

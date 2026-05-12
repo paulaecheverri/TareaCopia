@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle del Perfil</title>
+</head>
+<body>
+<h1>Detalle del Perfil Profesional</h1>
+<br>
+
+<form th:action="@{/perfiles/procesarPerfil}" th:object="${perfil}" method="post">
+    <input type="hidden" th:field="*{id_perfil}">
+
+    <p><b>Estudio:</b> <span th:text="*{estudio_asociado}"></span></p>
+    <p><b>Experiencia:</b> <span th:text="*{anos_experiencia}"></span> años</p>
+    <p><b>Nivel:</b> <span th:text="*{nivel_proyecto}"></span></p>
+
+    <input type="submit" name="accion" value="eliminar">
+</form>
+<br>
+<a th:href="@{/arquitectos}">Volver</a>
+
+<br><br>
+<a th:href="@{/arquitectos}">Volver al listado</a>
+</body>
+</html>
